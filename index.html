@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivangi Tiwari — Portfolio Bento 🍱</title>
+    <meta name="description" content="Software Engineer & AI Enthusiast portfolio — React.js, TypeScript, Node.js, LLM APIs. Presented as an interactive Japanese bento box.">
+    <meta name="keywords" content="Shivangi Tiwari, Full Stack Engineer, React.js, TypeScript, Node.js, Portfolio, Bento">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Sakura Petals -->
+    <div class="sakura-container" id="sakura-container"></div>
+
+    <!-- Background Decoration -->
+    <div class="bg-pattern"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Switch theme">
+        <span class="icon-moon">🌙</span>
+        <span class="icon-sun">☀️</span>
+    </button>
+
+    <!-- Main Scene -->
+    <main class="scene" id="scene">
+
+        <!-- Bento Title -->
+        <h2 class="bento-title" id="bento-title">✦ MY PORTFOLIO BENTO ✦</h2>
+
+        <!-- The Bento Box -->
+        <div class="bento-box" id="bento-box">
+
+            <!-- LID (shown when closed) -->
+            <div class="bento-lid" id="bento-lid">
+                <div class="lid-top">
+                    <h1 class="lid-name">Shivangi's Bento <span class="heart">♡</span></h1>
+                    <p class="lid-tagline">software engineer · ai enthusiast · builder</p>
+                </div>
+                <div class="lid-clasp" id="lid-clasp">
+                    <div class="clasp-knob"></div>
+                    <span class="clasp-text">TAP TO OPEN</span>
+                </div>
+            </div>
+
+            <!-- CLOSE BUTTON (shown when open) -->
+            <button class="bento-close-btn" id="bento-close" aria-label="Close bento" title="Close bento">✕</button>
+
+            <!-- TRAY with compartments -->
+            <div class="bento-tray" id="bento-tray">
+                <div class="tray-row tray-row-top">
+                    <div class="compartment compartment-about" data-section="about" id="comp-about">
+                        <img src="img/food-narutomaki.png" alt="" class="food-deco food-deco-br" aria-hidden="true">
+                        <div class="compartment-inner">
+                            <span class="compartment-emoji">🍜</span>
+                            <h3 class="compartment-label">ABOUT ME</h3>
+                            <p class="compartment-tagline">the big warm bowl — who i am</p>
+                        </div>
+                    </div>
+                    <div class="compartment compartment-projects" data-section="projects" id="comp-projects">
+                        <img src="img/food-onigiri.png" alt="" class="food-deco food-deco-br" aria-hidden="true">
+                        <div class="compartment-inner">
+                            <span class="compartment-emoji">🍙</span>
+                            <h3 class="compartment-label">MY WORK</h3>
+                            <p class="compartment-tagline">projects i've crafted</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tray-row tray-row-bottom">
+                    <div class="compartment compartment-skills" data-section="skills" id="comp-skills">
+                        <img src="img/food-matcha.png" alt="" class="food-deco food-deco-br" aria-hidden="true">
+                        <div class="compartment-inner">
+                            <span class="compartment-emoji">🌿</span>
+                            <h3 class="compartment-label">SKILLS</h3>
+                            <p class="compartment-tagline">fresh greens & tools</p>
+                        </div>
+                    </div>
+                    <div class="compartment compartment-experience" data-section="experience" id="comp-experience">
+                        <img src="img/food-eggs.png" alt="" class="food-deco food-deco-br" aria-hidden="true">
+                        <div class="compartment-inner">
+                            <span class="compartment-emoji">🥚</span>
+                            <h3 class="compartment-label">EXPERIENCE</h3>
+                            <p class="compartment-tagline">the main course</p>
+                        </div>
+                    </div>
+                    <div class="compartment compartment-contact" data-section="contact" id="comp-contact">
+                        <img src="img/food-dango.png" alt="" class="food-deco food-deco-br" aria-hidden="true">
+                        <div class="compartment-inner">
+                            <span class="compartment-emoji">🌸</span>
+                            <h3 class="compartment-label">CONTACT</h3>
+                            <p class="compartment-tagline">say konnichiwa!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chopsticks Decoration -->
+        <div class="chopsticks" id="chopsticks">
+            <div class="chopstick chopstick-1"></div>
+            <div class="chopstick chopstick-2"></div>
+        </div>
+
+
+    </main>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-container" id="modal-container">
+            <div class="modal-header" id="modal-header">
+                <div class="modal-header-left">
+                    <span class="modal-emoji" id="modal-emoji"></span>
+                    <h2 class="modal-title" id="modal-title"></h2>
+                </div>
+                <button class="modal-close-btn" id="modal-close" aria-label="Close detail view">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- JS injects content here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <p>Designed & built by <strong>Shivangi Tiwari</strong> · 2026</p>
+        <p class="footer-sub">crafted with 🍱 & ♡</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
